@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una Navidad para Sara</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#286044,#123b2b 55%,#08251b);color:#fff8e9;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}.lights{height:14px;background:repeating-linear-gradient(90deg,transparent 0 35px,#f2d58a 36px 39px,transparent 40px 70px);box-shadow:0 0 12px #f2d58a}main{width:min(92%,720px);margin:30px auto;text-align:center;position:relative;z-index:2}h1{color:#f2d58a;font-size:clamp(2rem,7vw,3.1rem)}.gift{font-size:100px;cursor:pointer;margin:24px}.panel{display:none;text-align:left;background:#fff8e9;color:#493322;border:3px solid #f2d58a;border-radius:18px;padding:25px;line-height:1.75;box-shadow:0 12px 40px #0006}.panel.show{display:block;animation:fade .7s}h2{color:#a62836;text-align:center}.sign{text-align:right;color:#9b2635;font-weight:bold}button{background:#f2d58a;color:#3b2b18;border:0;border-radius:25px;padding:12px 20px;margin:8px;font-weight:bold;font-size:1rem;cursor:pointer}.secret{display:none;background:#f2e2bd;padding:15px;border-left:4px solid #a62836;border-radius:8px}.secret.show{display:block}.snow{position:fixed;top:-20px;z-index:1;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh)}}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}footer{margin:24px;color:#e8d8b4}
+</style></head><body><div class="lights"></div><main>
+<div style="font-size:2rem">❄️ 🎄 ❄️</div><h1>Un pequeño detalle para ti, Sara</h1><p>Que esta Navidad esté llena de momentos bonitos.</p>
+<div class="gift" onclick="openLetter()" role="button" aria-label="Abrir regalo">🎁</div><button id="open" onclick="openLetter()">Abrir mi regalo</button><p>Toca el regalo para descubrir tu carta ✨</p>
+<section class="panel" id="letter"><h2>Para Sara ❤️</h2>
+<p>Sara, quise aprovechar esta Navidad para hacerte este pequeño detalle y desearte que la pases muy bien junto a tus familiares. Espero que disfrutes mucho estas fechas, que te diviertas durante las vacaciones que nos van a dar y que estés feliz. Tienes una hermosa sonrisa, así que espero que sonrías mucho y que pases unas navidades increíbles.</p>
+<p>También quiero decirte que me alegra haberte conocido. Tal vez todavía no nos conozcamos muy bien y nos falten algunas cosas por descubrir el uno del otro, pero espero que podamos seguir conociéndonos y compartiendo momentos juntos.</p>
+<p>No quería dejar pasar esta fecha sin desearte lo mejor. Espero que sigas siendo como eres: bonita, tierna y alegre. Deseo que la vida te regale muchos momentos de felicidad, en estas fechas y en las que vienen. Cuídate mucho y disfruta esta Navidad.</p>
+<p class="sign">Con cariño,<br>Luis</p>
+<h2>Un deseo más ✨</h2><p>Espero que el próximo año podamos compartir más momentos, risas y alegrías, y que podamos conocernos mucho más.</p>
+<h2>Una última cosita 💌</h2><p>Y recuerda, Sara: hay personas que llegan a nuestra vida y hacen que algunos días sean un poquito más bonitos. Me alegra que seas una de ellas.</p>
+<div style="text-align:center"><button onclick="document.getElementById('secret').classList.toggle('show')">Un pequeño mensaje más</button></div>
+<div class="secret" id="secret">Ojalá esta Navidad te deje recuerdos bonitos y muchas razones para sonreír. ¡Feliz Navidad, Sara! 🎄❤️</div></section>
+<button onclick="music()">♫ Activar melodía navideña</button><footer>Hecho con cariño · Feliz Navidad 🎄</footer></main>
+<script>
+function openLetter(){document.getElementById('letter').classList.add('show');document.getElementById('open').style.display='none'}
+function music(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),n=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,1046.5];n.forEach((f,i)=>{let o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.28;o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.07,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.start(t);o.stop(t+.25)})}
+for(let i=0;i<30;i++){let s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*15)+'px';s.style.animationDuration=(7+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(s)}
+</script></body></html>
